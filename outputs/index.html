@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#080b0f" />
+    <title>Catch AR</title>
+    <script>
+      if (location.protocol === "file:") location.replace("http://127.0.0.1:5173/");
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <video id="camera" playsinline muted></video>
+    <div id="sceneBg" aria-hidden="true"></div>
+    <canvas id="stage"></canvas>
+
+    <main id="app" aria-label="AR catch app">
+      <section class="topbar" aria-label="settings">
+        <div class="segmented" id="handPicker" aria-label="dominant hand">
+          <button type="button" data-hand="right" class="active" aria-label="right hand">R</button>
+          <button type="button" data-hand="left" aria-label="left hand">L</button>
+        </div>
+        <div class="score" aria-label="score"><span id="score">0</span></div>
+        <button type="button" id="cameraButton" class="iconButton" aria-label="camera">◎</button>
+      </section>
+
+      <nav class="ballDock" id="ballDock" aria-label="ball type">
+        <button type="button" data-ball="baseball" class="active" aria-label="baseball">
+          <span class="ballIcon baseballIcon"></span>
+          <span>野球</span>
+        </button>
+        <button type="button" data-ball="basketball" aria-label="basketball">
+          <span class="ballIcon basketballIcon"></span>
+          <span>バスケ</span>
+        </button>
+        <button type="button" data-ball="wiffle" aria-label="wiffle ball">
+          <span class="ballIcon wiffleIcon"></span>
+          <span>変化球</span>
+        </button>
+        <button type="button" data-ball="frisbee" aria-label="frisbee">
+          <span class="ballIcon frisbeeIcon"></span>
+          <span>フリスビー</span>
+        </button>
+      </nav>
+
+      <nav class="sceneDock" id="sceneDock" aria-label="scene">
+        <button type="button" data-scene="camera" class="active" aria-label="camera scene">AR</button>
+        <button type="button" data-scene="stadium" aria-label="baseball field">球場</button>
+        <button type="button" data-scene="underpass" aria-label="underpass">高架</button>
+        <button type="button" data-scene="grass" aria-label="grassland">草原</button>
+        <button type="button" data-scene="beach" aria-label="beach">砂浜</button>
+      </nav>
+
+      <button type="button" id="catchPad" class="handPad catchPad" aria-label="catch"></button>
+      <button type="button" id="throwPad" class="handPad throwPad" aria-label="throw"></button>
+      <img id="playerGlove" class="playerGlove" src="./assets/player-glove-right.png" alt="" aria-hidden="true" />
+
+      <div id="flash" aria-hidden="true"></div>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

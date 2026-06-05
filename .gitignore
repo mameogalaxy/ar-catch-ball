@@ -1,0 +1,7 @@
+work/
+.DS_Store
+Thumbs.db
+outputs/assets/*-chroma.png
+outputs/assets/father.png
+outputs/assets/player-glove.png
+outputs/assets/player-glove-left.png

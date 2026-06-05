@@ -1,0 +1,345 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --glass: rgba(8, 11, 15, 0.44);
+  --line: rgba(255, 255, 255, 0.18);
+  --lit: #f4d56a;
+  --catch: #81dfb0;
+  --throw: #f0c25f;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #080b0f;
+  color: #fff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  touch-action: none;
+}
+
+#camera,
+#sceneBg,
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#camera {
+  object-fit: cover;
+  opacity: 0.92;
+  transform: scaleX(-1);
+  background:
+    radial-gradient(circle at 50% 30%, rgba(176, 190, 203, 0.24), transparent 28%),
+    linear-gradient(180deg, #1d2b35, #091013 68%);
+}
+
+#sceneBg {
+  z-index: 0;
+  opacity: 0;
+  background-position: center;
+  background-size: cover;
+  transition: opacity 180ms ease;
+}
+
+body.sceneMode #camera {
+  opacity: 0;
+}
+
+body.sceneMode #sceneBg {
+  opacity: 1;
+}
+
+#stage {
+  z-index: 1;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.topbar {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.segmented,
+.score,
+.iconButton,
+.ballDock,
+.sceneDock {
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(14px);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 44px);
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.segmented button,
+.iconButton {
+  background: transparent;
+  font-weight: 800;
+}
+
+.segmented button.active {
+  background: rgba(244, 213, 106, 0.92);
+  color: #1d1707;
+}
+
+.score {
+  min-width: 68px;
+  height: 44px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.iconButton {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  pointer-events: auto;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ballDock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 520px);
+  height: 72px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 6px;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.sceneDock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(96px + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 520px);
+  height: 42px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 5px;
+  gap: 5px;
+  pointer-events: auto;
+}
+
+.ballDock button {
+  min-width: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  display: grid;
+  grid-template-rows: 28px 18px;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sceneDock button {
+  min-width: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.ballDock button.active,
+.sceneDock button.active {
+  color: #161100;
+  background: var(--lit);
+}
+
+.ballIcon {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: block;
+  box-shadow: inset -5px -6px 9px rgba(0, 0, 0, 0.26), 0 2px 7px rgba(0, 0, 0, 0.3);
+}
+
+.baseballIcon {
+  background:
+    radial-gradient(circle at 46% 45%, #fff 0 52%, transparent 54%),
+    repeating-linear-gradient(72deg, transparent 0 6px, #b5262e 7px 8px, transparent 9px 12px),
+    #f7f2df;
+}
+
+.basketballIcon {
+  background:
+    linear-gradient(90deg, transparent 45%, #1b130a 46% 52%, transparent 53%),
+    linear-gradient(0deg, transparent 45%, #1b130a 46% 52%, transparent 53%),
+    radial-gradient(circle, transparent 47%, #1b130a 49% 54%, transparent 56%),
+    #d87924;
+}
+
+.wiffleIcon {
+  background:
+    radial-gradient(circle at 33% 34%, #20252a 0 4px, transparent 5px),
+    radial-gradient(circle at 61% 28%, #20252a 0 3px, transparent 4px),
+    radial-gradient(circle at 55% 58%, #20252a 0 4px, transparent 5px),
+    #f5e35d;
+}
+
+.frisbeeIcon {
+  height: 18px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 42%, #fcfbff 0 29%, #e03a5b 31% 64%, #81152c 66%);
+}
+
+.handPad {
+  position: absolute;
+  top: 18%;
+  width: 34vw;
+  max-width: 190px;
+  height: 58vh;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: transparent;
+  opacity: 0.86;
+  pointer-events: auto;
+}
+
+#app.handTracking .handPad {
+  opacity: 0.18;
+}
+
+.handPad::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.04), 0 0 34px currentColor;
+}
+
+.handPad::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.catchPad {
+  color: var(--catch);
+}
+
+.throwPad {
+  color: var(--throw);
+}
+
+.playerGlove {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 160px;
+  max-width: 48vw;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.34));
+  transform-origin: 50% 68%;
+  transition: opacity 110ms ease;
+  will-change: transform, opacity, width;
+}
+
+.right .throwPad,
+.left .catchPad {
+  right: 0;
+  border-radius: 40px 0 0 40px;
+  border-right: 0;
+}
+
+.right .catchPad,
+.left .throwPad {
+  left: 0;
+  border-radius: 0 40px 40px 0;
+  border-left: 0;
+}
+
+#flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 63%, rgba(244, 213, 106, 0.35), transparent 42%);
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+#flash.on {
+  opacity: 1;
+}
+
+@media (orientation: landscape) {
+  .ballDock {
+    width: min(430px, 56vw);
+  }
+
+  .sceneDock {
+    width: min(430px, 56vw);
+  }
+
+  .handPad {
+    top: 16%;
+    height: 64vh;
+    width: 22vw;
+  }
+}
